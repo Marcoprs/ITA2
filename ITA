@@ -1,0 +1,330 @@
+import React, { useState } from "react";
+
+// ITA – single-file demo. TailwindCSS is assumed available in the canvas preview.
+// No external data; everything below is static/dummy to show layout and style.
+
+const newsCategories = [
+  { key: "politica", label: "Politica", items: ["DL Bilancio 2026: cosa cambia", "Intervista al Ministro delle Infrastrutture", "Riforma autonomie locali: guida rapida"] },
+  { key: "sport", label: "Sport", items: ["Serie A: risultati e classifiche", "Europei di atletica: medagliere azzurro", "Volley Nations League: calendario"] },
+  { key: "ingegneria", label: "Ingegneria & Innovazione", items: ["Ponte sullo Stretto: stato lavori", "5G nelle aree rurali: roadmap", "Idrogeno verde: progetti pilota"] },
+  { key: "cultura", label: "Cultura", items: ["Biennale di Venezia: highlights", "Mostre a Milano questo mese", "Festival del Cinema di Roma"] },
+];
+
+const hotels = [
+  { name: "Alba Boutique Hotel", city: "Roma", type: "Hotel", price: "da €110/notte" },
+  { name: "Casa Azzurra B&B", city: "Firenze", type: "B&B", price: "da €75/notte" },
+  { name: "Tricolore Suites", city: "Milano", type: "Hotel", price: "da €130/notte" },
+];
+
+const entertainment = [
+  { city: "Roma", items: ["Tour Colosseo notturno", "Concerto al Parco della Musica", "Street food a Testaccio"] },
+  { city: "Milano", items: ["Musical al Teatro Nazionale", "Design District walking tour", "Aperitivo sui Navigli"] },
+  { city: "Napoli", items: ["Visita a San Gregorio Armeno", "Spettacolo al San Carlo", "Pizza experience a Forcella"] },
+];
+
+const packages = [
+  { title: "Arte & Sapori in Toscana", days: 4, price: "€399", perks: ["Degustazioni", "Musei", "Transfer inclusi"] },
+  { title: "Costiera Amalfitana Smart", days: 3, price: "€349", perks: ["Hotel 3*", "Escursione in barca", "Shuttle"] },
+  { title: "Gran Tour Sicilia", days: 7, price: "€899", perks: ["Guide certificate", "Auto a noleggio", "Assicurazione"] },
+];
+
+function FlagRibbon() {
+  return (
+    <div className="w-full h-2 flex">
+      <div className="w-1/3 h-full bg-green-600" />
+      <div className="w-1/3 h-full bg-white" />
+      <div className="w-1/3 h-full bg-red-600" />
+    </div>
+  );
+}
+
+function Section({ id, title, subtitle, children }) {
+  return (
+    <section id={id} className="py-12">
+      <div className="max-w-7xl mx-auto px-4">
+        <h2 className="text-2xl md:text-3xl font-bold text-slate-800 flex items-center gap-3">
+          <span className="inline-block w-1.5 h-6 bg-sky-700 rounded" aria-hidden />
+          {title}
+        </h2>
+        {subtitle && (
+          <p className="mt-2 text-slate-600 max-w-3xl">{subtitle}</p>
+        )}
+        <div className="mt-6">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+export default function ITASite() {
+  const [activeTab, setActiveTab] = useState("politica");
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      {/* Top ribbon tricolore */}
+      <FlagRibbon />
+
+      {/* Header */}
+      <header className="bg-white/80 backdrop-blur sticky top-0 z-50 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+          <a href="#home" className="flex items-center gap-3 group" aria-label="ITA home">
+            {/* Logo: azzurro con scudetto */}
+            <div className="relative w-9 h-9 rounded-lg bg-sky-700 flex items-center justify-center shadow-md">
+              <div className="absolute -left-1 top-1 w-1.5 h-6 bg-green-600 rounded" />
+              <div className="absolute left-2 top-1 w-1 h-6 bg-white rounded" />
+              <div className="absolute left-4 top-1 w-1.5 h-6 bg-red-600 rounded" />
+              <span className="sr-only">ITA</span>
+            </div>
+            <div>
+              <p className="text-xl font-extrabold tracking-tight text-slate-900">
+                ITA <span className="text-sky-700">Italia</span>
+              </p>
+              <p className="text-xs text-slate-500 -mt-1">Informazione • Viaggi • Mobilità</p>
+            </div>
+          </a>
+          <nav className="hidden md:flex gap-6 text-sm">
+            <a href="#notizie" className="hover:text-sky-700">Notizie</a>
+            <a href="#viaggia" className="hover:text-sky-700">Viaggia</a>
+            <a href="#mobilita" className="hover:text-sky-700">Mobilità</a>
+            <a href="#intrattenimento" className="hover:text-sky-700">Intrattenimento</a>
+            <a href="#pacchetti" className="hover:text-sky-700">Pacchetti</a>
+            <a href="#meteo" className="hover:text-sky-700">Meteo</a>
+          </nav>
+          <div className="flex items-center gap-2">
+            <input aria-label="Cerca" placeholder="Cerca in ITA…" className="hidden md:block border border-slate-300 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-600" />
+            <a href="#cta" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-700 text-white text-sm font-semibold hover:bg-sky-800 shadow">
+              Pubblica un annuncio
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section id="home" className="bg-gradient-to-b from-sky-50 to-white">
+        <div className="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight text-slate-900">
+              ITA: il portale di riferimento per scoprire e viaggiare in <span className="text-sky-700">Italia</span>
+            </h1>
+            <p className="mt-4 text-lg text-slate-600">
+              Notizie verificate, alloggi, trasporti, eventi e meteo in un unico luogo, con il tocco dell'azzurro nazionale.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#viaggia" className="px-5 py-2.5 rounded-xl bg-sky-700 text-white font-semibold shadow hover:bg-sky-800">Inizia a pianificare</a>
+              <a href="#notizie" className="px-5 py-2.5 rounded-xl border border-slate-300 font-semibold hover:border-sky-700 hover:text-sky-700">Leggi le notizie</a>
+            </div>
+          </div>
+          <div className="relative">
+            <div className="rounded-2xl border bg-white shadow p-4">
+              <div className="grid grid-cols-3 gap-4 text-center">
+                <div className="p-4 rounded-xl bg-slate-50">
+                  <p className="text-3xl font-extrabold">20</p>
+                  <p className="text-xs text-slate-500">Regioni</p>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-50">
+                  <p className="text-3xl font-extrabold">8k+</p>
+                  <p className="text-xs text-slate-500">Alloggi</p>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-50">
+                  <p className="text-3xl font-extrabold">1</p>
+                  <p className="text-xs text-slate-500">Portale</p>
+                </div>
+              </div>
+              <div className="mt-4 rounded-xl h-24 bg-gradient-to-r from-green-600 via-white to-red-600" aria-hidden />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Notizie */}
+      <Section id="notizie" title="Notizie dall'Italia" subtitle="Aggiornamenti divisi per categoria. Questo è un esempio statico.">
+        <div className="flex gap-2 overflow-x-auto pb-2">
+          {newsCategories.map((c) => (
+            <button
+              key={c.key}
+              onClick={() => setActiveTab(c.key)}
+              className={`px-4 py-2 rounded-full border text-sm whitespace-nowrap ${activeTab===c.key ? 'bg-sky-700 text-white border-sky-700' : 'bg-white hover:border-sky-700'}`}
+              aria-pressed={activeTab === c.key}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <div className="grid md:grid-cols-3 gap-4 mt-4">
+          {newsCategories.find((c) => c.key===activeTab)?.items.map((t, i) => (
+            <article key={i} className="p-4 rounded-xl border bg-white hover:shadow">
+              <h3 className="font-semibold">{t}</h3>
+              <p className="text-sm text-slate-600 mt-1">Anteprima della notizia con sommario di due righe…</p>
+              <a href="#" className="inline-block mt-3 text-sm font-semibold text-sky-700">Apri</a>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* Viaggia: Annunci */}
+      <Section id="viaggia" title="Alloggi e Annunci" subtitle="Hotel e B&B possono inserire annunci con piani gratuiti e premium.">
+        <div className="grid md:grid-cols-3 gap-4">
+          {hotels.map((h, i) => (
+            <div key={i} className="p-4 rounded-2xl border bg-white hover:shadow">
+              <div className="flex items-center justify-between">
+                <h3 className="font-bold text-lg">{h.name}</h3>
+                <span className="text-xs px-2 py-1 rounded-full bg-sky-100 text-sky-800">{h.type}</span>
+              </div>
+              <p className="text-sm text-slate-600">{h.city}</p>
+              <p className="mt-2 font-semibold">{h.price}</p>
+              <div className="mt-3 flex gap-2">
+                <button className="px-3 py-1.5 rounded-xl bg-sky-700 text-white text-sm">Dettagli</button>
+                <button className="px-3 py-1.5 rounded-xl border text-sm hover:border-sky-700 hover:text-sky-700">Contatta</button>
+              </div>
+            </div>
+          ))}
+          <div className="p-6 rounded-2xl border-2 border-dashed">
+            <h3 className="font-semibold">Pubblica il tuo annuncio</h3>
+            <p className="text-sm text-slate-600 mt-1">Carica foto, descrizione, prezzi e disponibilità.</p>
+            <a href="#cta" className="mt-3 inline-block px-4 py-2 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700">Crea annuncio</a>
+          </div>
+        </div>
+      </Section>
+
+      {/* Mobilità */}
+      <Section id="mobilita" title="Mobilità" subtitle="Treni, autobus e voli in un'unica vista. (Esempio dimostrativo)">
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="p-4 rounded-xl border bg-white">
+            <h3 className="font-semibold">Treni</h3>
+            <ul className="mt-2 text-sm list-disc ml-5 text-slate-700">
+              <li>Frecce & Intercity (placeholder)</li>
+              <li>Italo (placeholder)</li>
+              <li>Regionali (placeholder)</li>
+            </ul>
+            <a href="#" className="inline-block mt-3 text-sm font-semibold text-sky-700">Cerca orari</a>
+          </div>
+          <div className="p-4 rounded-xl border bg-white">
+            <h3 className="font-semibold">Autobus</h3>
+            <ul className="mt-2 text-sm list-disc ml-5 text-slate-700">
+              <li>Linee nazionali (placeholder)</li>
+              <li>Linee regionali (placeholder)</li>
+            </ul>
+            <a href="#" className="inline-block mt-3 text-sm font-semibold text-sky-700">Cerca tratte</a>
+          </div>
+          <div className="p-4 rounded-xl border bg-white">
+            <h3 className="font-semibold">Aerei</h3>
+            <ul className="mt-2 text-sm list-disc ml-5 text-slate-700">
+              <li>Principali aeroporti (placeholder)</li>
+              <li>Compagnie aeree (placeholder)</li>
+            </ul>
+            <a href="#" className="inline-block mt-3 text-sm font-semibold text-sky-700">Cerca voli</a>
+          </div>
+        </div>
+      </Section>
+
+      {/* Intrattenimento */}
+      <Section id="intrattenimento" title="Intrattenimento vicino a te" subtitle="Eventi e attività per città.">
+        <div className="grid md:grid-cols-3 gap-4">
+          {entertainment.map((e, i) => (
+            <div key={i} className="p-4 rounded-xl border bg-white">
+              <h3 className="font-semibold">{e.city}</h3>
+              <ul className="mt-2 space-y-1 text-sm text-slate-700">
+                {e.items.map((it, j) => (<li key={j}>• {it}</li>))}
+              </ul>
+              <a href="#" className="inline-block mt-3 text-sm font-semibold text-sky-700">Vedi tutti</a>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Pacchetti viaggio */}
+      <Section id="pacchetti" title="Pacchetti viaggio" subtitle="Proposte curate con partner selezionati.">
+        <div className="grid md:grid-cols-3 gap-4">
+          {packages.map((p, i) => (
+            <div key={i} className="p-5 rounded-2xl border bg-white hover:shadow">
+              <h3 className="font-bold text-lg">{p.title}</h3>
+              <p className="text-sm text-slate-600">{p.days} giorni</p>
+              <div className="flex flex-wrap gap-2 mt-2">
+                {p.perks.map((perk, k) => (
+                  <span key={k} className="text-xs px-2 py-1 rounded-full bg-slate-100">{perk}</span>
+                ))}
+              </div>
+              <div className="mt-4 flex items-center justify-between">
+                <span className="text-xl font-extrabold">{p.price}</span>
+                <button className="px-3 py-1.5 rounded-xl bg-sky-700 text-white text-sm">Prenota</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Meteo (placeholder) */}
+      <Section id="meteo" title="Meteo" subtitle="Previsioni locali (widget dimostrativo)">
+        <div className="grid md:grid-cols-3 gap-4">
+          {["Roma", "Milano", "Palermo"].map((city) => (
+            <div key={city} className="p-4 rounded-xl border bg-white">
+              <div className="flex items-baseline justify-between">
+                <h3 className="font-semibold">{city}</h3>
+                <span className="text-xs text-slate-500">Oggi</span>
+              </div>
+              <p className="text-3xl font-extrabold">26°</p>
+              <p className="text-sm text-slate-600">Sereno • Vento 8 km/h</p>
+              <div className="mt-3 flex gap-2 text-sm">
+                {["Mer", "Gio", "Ven"].map((d, i) => (
+                  <div key={i} className="flex-1 p-2 rounded-lg bg-slate-50 text-center">
+                    <p className="font-semibold">{d}</p>
+                    <p>26° / 17°</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* CTA */}
+      <section id="cta" className="py-12 bg-gradient-to-r from-sky-50 to-sky-100">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <h2 className="text-2xl md:text-3xl font-bold">Sei un hotel, un B&B o un partner della mobilità?</h2>
+          <p className="mt-2 text-slate-600">Unisciti a ITA: pubblica annunci, integra i tuoi orari o proponi pacchetti viaggio.</p>
+          <div className="mt-4 flex flex-wrap gap-3 justify-center">
+            <a href="#" className="px-5 py-2.5 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700">Apri un account partner</a>
+            <a href="#" className="px-5 py-2.5 rounded-xl border border-slate-300 font-semibold hover:border-sky-700 hover:text-sky-700">Scarica il media kit</a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-slate-200">
+        <FlagRibbon />
+        <div className="max-w-7xl mx-auto px-4 py-8 grid md:grid-cols-4 gap-6">
+          <div>
+            <p className="text-lg font-extrabold">ITA</p>
+            <p className="text-sm text-slate-400 mt-1">Il portale per Italia: notizie, viaggi, mobilità, meteo.</p>
+          </div>
+          <div>
+            <p className="font-semibold">Sezioni</p>
+            <ul className="mt-2 space-y-1 text-sm text-slate-300">
+              <li><a href="#notizie" className="hover:text-white">Notizie</a></li>
+              <li><a href="#viaggia" className="hover:text-white">Viaggia</a></li>
+              <li><a href="#mobilita" className="hover:text-white">Mobilità</a></li>
+              <li><a href="#intrattenimento" className="hover:text-white">Intrattenimento</a></li>
+              <li><a href="#pacchetti" className="hover:text-white">Pacchetti</a></li>
+              <li><a href="#meteo" className="hover:text-white">Meteo</a></li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-semibold">Per partner</p>
+            <ul className="mt-2 space-y-1 text-sm text-slate-300">
+              <li><a href="#" className="hover:text-white">Linee guida annunci</a></li>
+              <li><a href="#" className="hover:text-white">Integrazioni tecniche</a></li>
+              <li><a href="#" className="hover:text-white">Contatti commerciali</a></li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-semibold">Legale</p>
+            <ul className="mt-2 space-y-1 text-sm text-slate-300">
+              <li><a href="#" className="hover:text-white">Privacy & GDPR</a></li>
+              <li><a href="#" className="hover:text-white">Cookie</a></li>
+              <li><a href="#" className="hover:text-white">Termini</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="text-center text-xs text-slate-400 pb-6">© {new Date().getFullYear()} ITA – Prototipo dimostrativo</div>
+      </footer>
+    </div>
+  );
+}
